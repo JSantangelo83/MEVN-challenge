@@ -1,86 +1,72 @@
-# Installation
+# MEVN Challenge
 
-## Clone repository (SSH)
+A full-stack **MySQL + Express + Vue** application built as a coding challenge.
 
-```bash
-git clone git@github.com:JSantangelo83/MEVN-Challenge.git
+- **Backend** — Node.js, TypeScript, Express, Sequelize (MySQL), JWT auth, Jest tests
+- **Frontend** — Vue 3, Vite, vue-router, Axios, SweetAlert2 + Font Awesome
+
+## Structure
+
+```
+server/    Express + Sequelize REST API (TypeScript, Jest + Supertest)
+webapp/    Vue 3 + Vite SPA
+docker-compose.yml
 ```
 
-## Clone repository (HTTPS)
+## Quick start (Docker)
 
 ```bash
-git clone https://github.com/JSantangelo83/MEVN-Challenge.git
-```
-## Docker installation
-
-```bash
-cd MEVN-Challenge/
 docker-compose up --build -d
-curl http://localhost:8080/ # Should response with "MEVN Challenge"
+curl http://localhost:8080/    # should respond with "MEVN Challenge"
 ```
-After that it should be a running website on `http://localhost:8080`
 
-## Manual installation
+The site runs at `http://localhost:8080`.
 
-### Database setup
+## Manual setup
 
-#### Create MySQL database
+### 1. Database (MySQL)
 
 ```sql
 CREATE DATABASE `mevn_challenge` CHARACTER SET utf8 COLLATE utf8_general_ci;
-```
-
-#### Create MySQL user
-
-```sql
 CREATE USER 'root'@'localhost' IDENTIFIED BY '';
-```
-
-#### Grant privileges
-
-```sql
 GRANT ALL PRIVILEGES ON `mevn_challenge`.* TO 'root'@'localhost';
 ```
 
-### Server setup
-
-#### Install dependencies
+### 2. Server
 
 ```bash
-cd MEVN-Challenge/server
+cd server
 npm install
+npm run test    # Jest coverage
+npm run dev     # start the API in watch mode
 ```
 
-#### Run server's tests
+### 3. Webapp
 
 ```bash
-npm run test
-```
-
-#### Run server
-
-```bash
-npm run dev
-```
-### Webapp's setup
-#### Install dependencies
-```bash
-cd MEVN-Challenge/webapp
+cd webapp
 npm install
+npm run dev     # Vite dev server → http://localhost:5173
 ```
-#### Run webapp
-```bash
-npm run dev
-```
-After that it should be a running website on `http://localhost:5173`
 
-### Initial credentials
+## Default credentials
 
-#### By default, the server will create an admin user with the following credentials:
+On first run the server seeds an admin user:
 
 ```json
-{
-  "user": "admin",
-  "password": "admin"
-}
+{ "user": "admin", "password": "admin" }
 ```
+
+## Stack
+
+| Layer    | Tech                                             |
+| -------- | ------------------------------------------------ |
+| Database | MySQL, Sequelize (+ sequelize-typescript)        |
+| API      | Express, TypeScript, JWT, bcrypt, morgan, CORS   |
+| Tests    | Jest, Supertest                                  |
+| UI       | Vue 3, Vue Router, Axios, SweetAlert2, Font Awesome |
+
+## Notes
+
+- Change the default `admin` / `admin` credentials before running anywhere real.
+- `docker-compose.yml` wires MySQL, the API and the webapp together.
